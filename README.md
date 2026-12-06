@@ -1,10 +1,18 @@
-# 🏛️ Texas (89R) Open States Scraper (Paused)
+# Texas legislature: 89th Legislature (2025), raw scrape (archived)
 
-Scheduled scraping is paused — Texas (89R) is currently out of session.
+**Archived. Nothing runs here.** This repo holds the raw output of the one OpenStates scrape of this finished
+session, run on 2026-12-06 after the session had ended. It is not the data most people want:
+**for the bills, votes and text, use [`govbot-archive/tx-89r`](https://github.com/govbot-archive/tx-89r)**, which was formatted from this scrape.
+Its README lists what is missing; its [PROVENANCE.md](https://github.com/govbot-archive/tx-89r/blob/HEAD/PROVENANCE.md) says how the
+scrape was run, formatted and checked.
 
-The workflow can still be triggered manually via workflow_dispatch when needed.
+## What this repo is
+- The scrape: run [47579575842](https://github.com/govbot-archive/tx-89r-scraper/actions/runs/47579575842), 2026-12-06, on Govbot's home runner (Ida): OpenStates' `tx` scraper, `bills votes`. Its output is commit [`15c0d1fd`](https://github.com/govbot-archive/tx-89r-scraper/tree/15c0d1fdbec82a9375a6ef3e50f6e1f4dc5deb17); nothing was scraped after it.
+- It was `govbot-openstates-scrapers/tx-89r-scraper` until 2026-12-06, when it moved here with the data repo.
+  Its workflows were removed before the move; they stay in the git history.
+- Kept as the source the data repo was built from, so the formatting can be checked or redone.
 
-It has no schedule because its session in
-[`jurisdictions.yml`](https://github.com/chihacknight/govbot/blob/main/actions/pipeline-manager/jurisdictions.yml)
-says `schedule: manual`. Give the session a schedule there and re-run `jurisdictions.py` to
-turn scheduled scraping back on.
+## Layout
+- `_data/tx/`: the scraper's JSON files, as OpenStates wrote them (one file per bill, vote event and so on).
+
+Part of [Govbot](https://github.com/chihacknight/govbot) (Chi Hack Night).
